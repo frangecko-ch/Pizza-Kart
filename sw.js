@@ -1,5 +1,5 @@
 // Pizza Kart Service Worker: speichert alle Dateien, damit das Spiel offline läuft.
-const CACHE='pizzakart-v8';
+const CACHE='pizzakart-pizzakart-v9';
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./lib/three.module.js", "./lib/addons/environments/RoomEnvironment.js", "./lib/addons/geometries/RoundedBoxGeometry.js", "./lib/addons/loaders/GLTFLoader.js", "./lib/addons/utils/BufferGeometryUtils.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
